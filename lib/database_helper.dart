@@ -55,6 +55,25 @@ $columnAge INTEGER NOT NULL
     return Sqflite.firstIntValue(results) ?? 0;
   }
 
+   Future<Map<String, dynamic>?> queryid(int id) async {
+    final results = await _db.query(
+      table,
+      where: '$columnId = ?',
+      whereArgs: [id],
+    );
+    if (results.isNotEmpty) {
+      return results.first;
+    }
+    else {
+      return null;
+    }
+    /*return await _db.delete(
+      table,
+      where: '$columnId = ?',
+      whereArgs: [id],
+    );*/
+  }
+
 // We are assuming here that the id column in the map is set. The other
 // column values will be used to update the row.
   Future<int> update(Map<String, dynamic> row) async {
@@ -74,6 +93,12 @@ $columnAge INTEGER NOT NULL
       table,
       where: '$columnId = ?',
       whereArgs: [id],
+    );
+  }
+
+  Future<int> deleteall(int id) async {
+    return await _db.delete(
+      table,
     );
   }
 }
